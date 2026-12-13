@@ -1,5 +1,91 @@
 # Changelog
 
+## 1.0.14 - 13 December 2026
+
+### Added
+
+- Preview Epson ESC/POS receipts and Zebra ZPL II labels directly from
+  Spooled Files. Zebra previews show Code 39 barcodes and print dimensions
+  in inches, with controls for zoom, printer DPI, and label width. Combined
+  previews detect the printer format and can apply a Zebra setup spool to
+  the labels that follow it.
+- Add a Line Highlight toggle to the spool text viewer, with configurable
+  color and row count.
+- Add the Message ID Lookup Admin view, with a message-file finder and a
+  detail dialog for message help and substitution fields.
+- Reorder connection tabs by dragging. Connection titles can include the
+  IBM i partition name, which also appears in the active connection badge.
+- Double-click an Admin Job Log row or choose Message Details from its context
+  menu to see the message text, second-level help, and available sender and
+  receiver details. Message Details honors IBM i help formatting.
+- Add a Session Log section under Settings → Application. Set the log rollover
+  size from 0.5 to 6 MiB and view or share the diagnostic log. The viewer opens
+  at the newest entries and supports search, previous and next matches, a Today
+  shortcut, and the platform date picker. Share opens the system share panel
+  on macOS, iPadOS, and Windows. Linux offers Print.
+- Customize PDF, text, and raw spooled-file names under Settings →
+  Spooled Files → Save As. Choose and reorder filename components such as
+  output queue, spool number, qualified job name, and the spooled file’s
+  creation date, time, or timestamp. Automatic downloads add a suffix when
+  the filename already exists.
+- Use `:name` and `&name` in CL commands. CL and SQL share the connection’s
+  bind variables, and iDive prompts for missing values before running the
+  command.
+- Use Save As to append SQL results to an existing file or add an Excel
+  worksheet. Customize export filenames and save results from SQL scripts
+  with the `SAVE:` directive. XML is available as an export format.
+- Capture SQL results into bind variables with `SELECT INTO` and `VALUES INTO`.
+  A bare target captures the full column, and a bare reference reads its
+  first value. Use `:name[3]` to read or assign the third value and `:name[]`
+  to expand the values inside a SQL `IN` or `NOT IN` list. Zero rows clear
+  the targets, and errors preserve their previous values.
+- Search saved connections by profile name, host, user, or IBM i partition.
+  The connection list remembers the partition name and has top and bottom
+  navigation buttons.
+- Launch a configured 5250 emulator from iDive.
+- Expand read-only Japanese Db2 result decoding with CCSIDs 290, 1027, 1390,
+  and 4396.
+
+### Changed
+
+- Group preview actions and download formats separately in the Spooled Files
+  context menu. Use View as one object to preview multiple selected spools.
+- Cmd+A or Ctrl+A selects the loaded rows in the focused results grid that
+  match its current filter. The Row column stays visible while scrolling
+  horizontally.
+- The SQL/CL ROW heading toggles Scroll Lock for repeated runs of the same
+  statement. Other result panels return to the top left on refresh.
+- Customize active tab colors, choose single-row or wrapped tabs, and place
+  pinned result tabs above or below the grid.
+- Rename Sys Admin to Sys Info and put partition and system identifiers first.
+- Start each app session with Downloads as the default SQL export folder.
+- Improve Job Log viewing and show a clear message when a job has already
+  ended and its log is unavailable.
+- The Admin Job Log opens in compressed view by default and remembers the last
+  view. The toggle shows whether compression is on or off.
+- The Job Log viewer replaces the global list direction setting with a
+  FIFO/LIFO toggle next to Refresh. The viewer defaults to FIFO (oldest first)
+  and remembers your choice. Refresh keeps any column sort. Switching between
+  FIFO and LIFO clears the column sort and reloads the log in the selected order.
+  The row number column is labeled ROW and stays visible when scrolling
+  horizontally.
+
+### Fixed
+
+- Quit and Disconnect confirmations accept ordinary mouse clicks across
+  their buttons.
+- A failed attribute lookup leaves the spool entry visible with its
+  available attributes.
+- Populate the Admin Job Log’s From and To program columns with program and
+  statement details when IBM i returns them.
+- Saved connections and host imports continue to load when a profile contains
+  a Startup Admin view from a newer version. iDive logs and skips the unavailable
+  view while preserving its entry through edits and exports.
+- Quick Connect uses standard button clicks for saved connections, and the
+  toolbar connection buttons respect a press that ends outside the button.
+- Avoid the partial result prompt when the complete result fills exactly one
+  page. Improve pinned-tab closing and drag behavior.
+
 ## 1.0.12 - 10 December 2026
 
 ### Fixed
