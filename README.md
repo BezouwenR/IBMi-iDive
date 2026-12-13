@@ -15,9 +15,9 @@ Download installers and executables from
 
 | Platform             | Release                                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| macOS, Apple Silicon | [1.0.14 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.14-macos)                  |
-| Windows, x64         | [1.0.14 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.14-windows)              |
-| Linux, x64           | [1.0.14 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.14-linux)                  |
+| macOS, Apple Silicon | [1.0.15 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.15-macos)                  |
+| Windows, x64         | [1.0.15 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.15-windows)              |
+| Linux, x64           | [1.0.15 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.15-linux)                  |
 | iPad                 | [iDive for Mobile on the App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) |
 
 Choose the `.dmg`, `.zip`, or Linux `.tar.gz` under the release's **Assets**

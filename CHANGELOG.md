@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.15 - 13 December 2026
+
+- Add read-only Db2 text decoding for Arabic CCSID 420 and Hebrew CCSID 424.
+  Both are also available as explicit overrides for character data tagged
+  65535. Bidirectional layout conversion is still pending, so mixed-language
+  text, numbers, and punctuation may appear out of order.
+
 ## 1.0.14 - 13 December 2026
 
 ### Added
