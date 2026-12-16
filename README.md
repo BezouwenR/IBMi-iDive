@@ -15,32 +15,38 @@ Download installers and executables from
 
 | Platform             | Release                                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| macOS, Apple Silicon | [1.0.15 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.15-macos)                  |
-| Windows, x64         | [1.0.15 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.15-windows)              |
-| Linux, x64           | [1.0.15 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.15-linux)                  |
+| macOS, Apple Silicon | [1.1.0 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.0-macos)                  |
+| Windows, x64         | [1.1.0 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.0-windows)              |
+| Linux, x64           | [1.1.0 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.0-linux)                  |
 | iPad                 | [iDive for Mobile on the App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) |
 
-Choose the `.dmg`, `.zip`, or Linux `.tar.gz` under the release's **Assets**
-section. SHA-256 files are attached to each release.
+### Windows installation and updates
 
-The macOS application ZIP and DMG are signed, notarized, and stapled. The
-Windows ZIP contains the signed and timestamped executable. The public Windows
-release provides the ZIP and SHA-256 only, not a standalone executable asset;
-extract the ZIP before launching. The Windows build has **not been runtime-tested
-on Windows** or newly checked with Microsoft Defender. Signing does not guarantee
-that SmartScreen warnings will disappear. Microsoft Edge WebView2 Runtime is
-required.
+Download the [signed Windows x64 installer](https://github.com/bobcozzi/IBMi-iDive/releases/download/v1.1.0-windows/IBMi-iDive-1.1.0-windows-x64.msi).
+Close iDive, run the MSI and launch **IBMi-iDive** from the Start menu.
+The installer works for your Windows account. Microsoft Edge WebView2
+Evergreen Runtime is required.
+
+If you used a ZIP before, switch to the Start menu shortcut after installing.
+The MSI leaves the old portable copy in place. The ZIP is still available for
+portable use and requires manual updates.
+
+In the installed copy, use **Check for Updates** or enable checking at startup.
+Choose **Install Update and Restart** to download and verify a new release.
+Save any unsaved work when prompted. Windows may show a SmartScreen warning
+even for signed downloads.
+
+### Other platforms
+
+The macOS app ZIP and DMG are signed, notarized and stapled. Use the DMG for
+a new installation or **Check for Updates** in a supported installation.
+Keep the previous app backup until you verify the update. Each desktop
+release includes SHA-256 checksums under **Assets**.
 
 The Linux archive was built on Ubuntu 24.04 and requires GTK 4 and WebKitGTK
 6.0. Updates are manual. Linux startup was smoke-tested on a virtual display
 with the WebKit sandbox disabled for the CI environment; normal desktop and
 IBM i connectivity testing have not yet been completed.
-
-Version 1.0.2 adds verified automatic update installation and restart on macOS
-through Settings > Support. Earlier versions without that action require a
-manual download. Windows updates remain manual. Automatic updates retain a
-previous-app backup beside the installation; do not remove it until the updated
-app has been verified.
 
 iPad downloads and updates are available through the [Apple App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973); no IPA is distributed through GitHub.
 

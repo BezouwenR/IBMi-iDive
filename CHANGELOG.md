@@ -1,5 +1,83 @@
 # Changelog
 
+## 1.1.0 - 16 December 2026
+
+### Added
+
+- Install iDive for Windows with the signed x64 MSI. Close any portable copy,
+  run the MSI once and start **IBMi-iDive** from the Start menu. Future
+  releases can be installed from **Check for Updates** or the startup check.
+  The ZIP remains available for portable use.
+
+- Transfer IFS files using SQL Services. See the active transfer method,
+  cancel uploads or downloads, and drag files using Finder or File Explorer.
+- Recall open scripts by connection, copy source members and verify remote
+  copies. View column descriptions and use new result grid actions.
+- Browse IBM i source members and IFS files in Source Explorer. Open several
+  scripts in one connection, save or reload each script from its tab, and
+  optionally run one tab in a separate SQL job.
+- Select syntax highlighting from the source member type or file extension.
+  RPGLE and SQLRPGLE use RPG highlighting, including embedded SQL in free-form
+  and fixed-form SQLRPGLE. Enable editor line numbers with **Line Number** under
+  **Settings → SQL/CL → SQL Editor**.
+- Browse multiple source files in one Source Explorer tree. Use the searchable
+  source-file picker to select physical source files, see member counts, and
+  refresh a file's members. Filter by member name or description and recall
+  recent source-file entries with the arrow keys.
+- Add a source member and open it immediately. Use a member's context menu to
+  edit, browse read-only, rename, change its source type, or confirm deletion.
+  The Local Script has its own closable editor tab.
+- Show the current line and column in the editor. Highlight fixed-format RPG
+  by field, DDS by column, and CLLE, CLP, CLP38, CMD, and binder source using
+  CL-style highlighting.
+- Encode and decode EBCDIC text in CCSIDs 277, 278, and 297 and their Euro
+  counterparts 1142, 1143, and 1147.
+
+### Changed
+
+- Preserve each source record’s `SRCDAT` through unchanged text and SQL
+  formatting. New and substantively changed records get the IBM i job’s current
+  date in `YYMMDD`. A zero date stays zero on unchanged records.
+- Source member saves use `1.00` `SRCSEQ` increments below 10,000 records and
+  `0.01` increments at 10,000 records or more. Sequence numbers continue across
+  insert batches. Append preserves existing sequence numbers and uses `0.01`
+  when there is insufficient room for `1.00` increments.
+- Save Auto Recall on demand or when closing a dirty session. Source-member
+  editors save directly to their members.
+- Keep the SQL/CL toolbar on one row, with the Live Filter beside the panel
+  toggles and status messages at the bottom. Attach connection, work-panel,
+  and pinned result tabs to their panels.
+- Log elapsed time for source-member opens and for fetching more or all SQL
+  results. Include host alias creation in the Session Log.
+
+### Fixed
+
+- Use the connection profile’s CCSID 65535 character conversion when opening
+  and saving source records tagged 65535. Continue fetching after a short
+  batch and verify the full record count before opening the editor.
+- Show one editor line per source record. Preserve real blank records at the
+  end of a member when saving.
+- Display IBM i ProgramCall errors with second-level help in the SQL/CL
+  mini-log and retain them in the Session Log. Add library and file entries
+  to the Source Explorer tree after a successful lookup.
+- Resolve unqualified source files through the user library list. Guard broad
+  source-file searches and retain each connection's source files and library.
+  Member searches and text filters reset when reconnecting.
+- Display variant characters in source member names using the IBM i job's
+  CCSID. Use the job's spelling of the three name bytes for source opens,
+  saves, and renames, including names containing `£`.
+- Read legacy source records with malformed `SRCDAT` as having a zero change
+  date. Fetch source rows in blocks and use metadata from the query to detect
+  when `SRCDTA` requires CCSID 65535 handling.
+- Replace only the prompted command in CL, CMD, and binder source. Handle
+  continued commands and CL variables, preserve explicitly supplied defaults,
+  keep qualified names together when wrapping, and allow logical expressions
+  in parameters such as `IF COND`.
+- Distinguish **Reload Member from Host** from **Reload Script from Host**.
+  Offer save, replace, or cancel when reloading edited source. Allow exit
+  without saving and let users exit anyway if a host save fails.
+- Keep large SQL result grids visible during fast scrolling.
+
 ## 1.0.15 - 13 December 2026
 
 - The only change from 1.0.14 is read-only Db2 text decoding for Arabic CCSID
